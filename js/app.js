@@ -159,25 +159,10 @@ function buildArchiveFilters() {
 }
 
 /* ═══════════════════════════════════════════
-   CONTACT
+   CONTACT — populate menu/nav references only
 ═══════════════════════════════════════════ */
 function populateContact() {
   const ctc = STUDIO.contact;
-
-  const emailEl = $("#contact-email");
-  if (emailEl) { emailEl.textContent = ctc.email; emailEl.href = `mailto:${ctc.email}`; }
-
-  const phoneEl  = $("#contact-phone");
-  const phoneRow = $("#contact-phone-row");
-  if (ctc.phone && phoneEl) {
-    phoneEl.textContent = ctc.phone;
-    phoneEl.href = `tel:${ctc.phone.replace(/\s/g, "")}`;
-  } else if (phoneRow) {
-    phoneRow.hidden = true;
-  }
-
-  const hoursEl = $("#contact-hours");
-  if (hoursEl) hoursEl.textContent = ctc.hours;
 
   const menuProjects = $("#menu-projects");
   if (menuProjects) {
@@ -193,33 +178,128 @@ function populateContact() {
 }
 
 /* ═══════════════════════════════════════════
-   CONTACT FORM
+   QUESTIONNAIRE
 ═══════════════════════════════════════════ */
-function initContactForm() {
-  const form   = document.getElementById("contact-form");
-  const status = document.getElementById("form-status");
-  if (!form) return;
+function initQuestionnaire() {
+  const wrap    = document.getElementById("cq-wrap");
+  const bar     = document.getElementById("cq-bar");
+  const backBtn = document.getElementById("cq-back");
+  const dots    = document.querySelectorAll(".cq-dot");
+  if (!wrap) return;
 
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const fd      = new FormData(form);
-    const name    = String(fd.get("name")    || "").trim();
-    const email   = String(fd.get("email")   || "").trim();
-    const message = String(fd.get("message") || "").trim();
+  const TOTAL = 5;
+  let current = 1;
+  const answers = {};
 
-    if (!name || !email.includes("@") || !message) {
-      status.textContent = "Please fill all fields correctly.";
-      status.className   = "form-status is-error";
-      return;
+  function setProgress(step) {
+    if (bar) bar.style.width = `${(step / TOTAL) * 100}%`;
+    dots.forEach((d, i) => d.classList.toggle("active", i === step - 1));
+    if (backBtn) backBtn.hidden = step <= 1;
+  }
+
+  function goTo(next) {
+    const from = wrap.querySelector(".cq-step.active");
+    const to   = wrap.querySelector(`[data-step="${next}"]`);
+    if (!to) return;
+
+    if (from) {
+      from.classList.add("exit");
+      from.classList.remove("active");
+      setTimeout(() => from.classList.remove("exit"), 460);
     }
 
-    const sub  = encodeURIComponent(`Enquiry from ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-    window.location.href = `mailto:${STUDIO.contact.email}?subject=${sub}&body=${body}`;
-    status.textContent = "Opening your email client…";
-    status.className   = "form-status is-ok";
-    form.reset();
+    to.classList.add("active");
+    current = (next === "done") ? TOTAL + 1 : Number(next);
+    setProgress(Math.min(current, TOTAL));
+
+    // focus first interactive element in the new step
+    const focusable = to.querySelector("button, input, textarea");
+    if (focusable) setTimeout(() => focusable.focus(), 50);
+  }
+
+  // pill selection — auto-advance
+  wrap.addEventListener("click", e => {
+    const pill = e.target.closest(".cq-pill");
+    if (!pill) return;
+    const group = pill.closest(".cq-pills");
+    group.querySelectorAll(".cq-pill").forEach(p => p.classList.remove("selected"));
+    pill.classList.add("selected");
+    answers[pill.dataset.name] = pill.dataset.value;
+    setTimeout(() => goTo(current + 1), 320);
   });
+
+  // location next
+  const locNext = document.getElementById("cq-loc-next");
+  if (locNext) {
+    locNext.addEventListener("click", () => {
+      const val = document.getElementById("cq-location").value.trim();
+      answers.location = val;
+      goTo(4);
+    });
+    document.getElementById("cq-location")?.addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); locNext.click(); }
+    });
+  }
+
+  // description next
+  const descNext = document.getElementById("cq-desc-next");
+  if (descNext) {
+    descNext.addEventListener("click", () => {
+      const val = document.getElementById("cq-desc").value.trim();
+      answers.description = val;
+      goTo(5);
+    });
+  }
+
+  // submit
+  const submitBtn = document.getElementById("cq-submit");
+  const status    = document.getElementById("cq-status");
+  if (submitBtn) {
+    submitBtn.addEventListener("click", () => {
+      const name  = document.getElementById("cq-name").value.trim();
+      const email = document.getElementById("cq-email").value.trim();
+
+      if (!name || !email.includes("@")) {
+        if (status) {
+          status.textContent = "Please enter your name and a valid email.";
+          status.className   = "cq-status is-error";
+        }
+        return;
+      }
+
+      answers.name  = name;
+      answers.email = email;
+
+      const bodyLines = [
+        `Name: ${answers.name}`,
+        `Email: ${answers.email}`,
+        ``,
+        `Project type: ${answers.type    || "—"}`,
+        `Stage:        ${answers.stage   || "—"}`,
+        `Location:     ${answers.location || "—"}`,
+        ``,
+        answers.description || "",
+      ].join("\n");
+
+      const sub  = encodeURIComponent(`Project enquiry from ${answers.name}`);
+      const body = encodeURIComponent(bodyLines);
+      window.location.href = `mailto:${STUDIO.contact.email}?subject=${sub}&body=${body}`;
+
+      goTo("done");
+      if (bar) bar.style.width = "100%";
+      dots.forEach(d => d.classList.add("active"));
+      if (backBtn) backBtn.hidden = true;
+    });
+  }
+
+  // back
+  if (backBtn) {
+    backBtn.addEventListener("click", () => {
+      if (current > 1) goTo(current - 1);
+    });
+  }
+
+  setProgress(1);
 }
 
 /* ═══════════════════════════════════════════
@@ -233,7 +313,7 @@ function init() {
   initChrome();
   initHeaderState();
   initCurtain();
-  initContactForm();
+  initQuestionnaire();
 
   const yr = document.getElementById("footer-year");
   if (yr) yr.textContent = new Date().getFullYear();
