@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project — ARQ</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="ARQ Arquitectura — project">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="./index.html" aria-label="ARQ Arquitectura home">ARQ <span>Arquitectura</span></a>
+    <button class="menu-toggle" id="menu-toggle"
+            aria-expanded="false" aria-controls="menu-overlay">
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+  </header>
+
+  <div class="menu-overlay" id="menu-overlay" hidden>
+    <nav class="menu-inner" aria-label="Site navigation">
+      <ul class="menu-list" id="menu-list"></ul>
+      <div class="menu-aside">
+        <div class="menu-aside-projects" id="menu-projects"></div>
+        <p class="menu-contact-line" id="menu-contact"></p>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="p-hero" id="p-hero">
+      <!-- .p-hero-bg injected by JS -->
+      <div class="p-hero-scrim" aria-hidden="true"></div>
+      <div class="p-hero-copy">
+        <p class="eyebrow" id="p-eyebrow">Selected project</p>
+        <h1 id="p-name"></h1>
+        <p class="p-hero-meta">
+          <span id="p-location"></span>
+          <span class="dot">/</span>
+          <span id="p-year"></span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Facts -->
+    <section class="p-facts-section" aria-label="Project facts">
+      <dl id="p-facts"></dl>
+    </section>
+
+    <!-- Description -->
+    <section class="p-text-wrap">
+      <div class="container p-text" id="p-text"></div>
+      <blockquote class="container p-quote reveal" id="p-quote"></blockquote>
+    </section>
+
+    <!-- Gallery -->
+    <section class="p-gallery-wrap">
+      <div class="container p-gallery-head">
+        <p class="eyebrow reveal" id="p-photo-label">Photography</p>
+      </div>
+      <div class="container p-gallery" id="p-gallery"></div>
+    </section>
+
+    <!-- Drawings -->
+    <section class="section p-text-wrap">
+      <div class="container">
+        <p class="eyebrow reveal">Drawings</p>
+        <div id="p-plan" class="reveal" style="margin-top:2em;"></div>
+        <p class="plan-caption" id="p-plan-caption"></p>
+      </div>
+    </section>
+
+    <!-- Next -->
+    <a class="p-next" id="p-next" href="./project.html">
+      <span class="eyebrow">Next project</span>
+      <span class="pn-name"></span>
+      <span class="pn-meta"></span>
+    </a>
+
+    <!-- Index -->
+    <section class="section p-text-wrap">
+      <div class="container">
+        <p class="eyebrow reveal">Index</p>
+        <nav class="p-rail" id="p-rail" style="margin-top:2em;" aria-label="All projects"></nav>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="container footer-top-inner">
+        <div class="footer-col">
+          <p class="footer-brand">ARQ Arquitectura</p>
+          <p class="footer-about">A Johannesburg-based architecture studio working across residential, civic and commercial projects in South Africa.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Navigate</h4>
+          <ul class="footer-links">
+            <li><a href="./index.html#work">Work</a></li>
+            <li><a href="./archive.html">Archive</a></li>
+            <li><a href="./index.html#studio">Studio</a></li>
+            <li><a href="./index.html#approach">Approach</a></li>
+            <li><a href="./index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Practice</h4>
+          <ul class="footer-links">
+            <li><span>Architecture</span></li>
+            <li><span>Interior Design</span></li>
+            <li><span>Master Planning</span></li>
+            <li><span>Project Delivery</span></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:studio@arqarquitectura.co.za">studio@arqarquitectura.co.za</a></li>
+            <li><span>Johannesburg, South Africa</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="footer-copy">&copy; <span id="footer-year"></span> ARQ Arquitectura</p>
+        <nav class="footer-bottom-nav" aria-label="Legal">
+          <a href="./index.html#contact">Privacy Policy</a>
+          <a href="./index.html#contact">Terms</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/project.bundle.js"></script>
+</body>
+</html>
